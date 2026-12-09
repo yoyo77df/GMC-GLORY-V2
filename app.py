@@ -84,6 +84,8 @@ CLAN_HISTORY_FILE = os.path.join(CURRENT_DIR, "clan_history.json")
 USERS_FILE = os.path.join(CURRENT_DIR, "users.json")
 COUPONS_FILE = os.path.join(CURRENT_DIR, "coupons.json")
 NOTICES_FILE = os.path.join(CURRENT_DIR, "notices.json")
+SESSION_FILE = os.path.join(CURRENT_DIR, "sessions.json")
+SESSION_TTL = 7 * 24 * 60 * 60
 TEAMS_DIR = os.path.join(CURRENT_DIR, "teams")
 TEMPLATES_DIR = os.path.join(CURRENT_DIR, "templates")
 ASSETS_DIR = os.path.join(CURRENT_DIR, "assets")
@@ -156,7 +158,30 @@ def _normalize_server_url(url: Optional[str], region: str = "BD") -> str:
     return u or _default_client_url(reg)
 
 
-_sessions: Dict[str, dict] = {}
+def _load_sessions_from_disk() -> Dict[str, dict]:
+    try:
+        with open(SESSION_FILE, "r", encoding="utf-8") as f:
+            saved = json.load(f)
+        now = time.time()
+        return {
+            str(token): data for token, data in saved.items()
+            if isinstance(data, dict) and float(data.get("expires_at", 0) or 0) > now
+        }
+    except (FileNotFoundError, json.JSONDecodeError, OSError, TypeError, ValueError):
+        return {}
+
+
+def _save_sessions_to_disk() -> None:
+    tmp = SESSION_FILE + ".tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(_sessions, f, separators=(",", ":"))
+        os.replace(tmp, SESSION_FILE)
+    except OSError as exc:
+        print(f"[AUTH] Could not persist sessions: {exc}", flush=True)
+
+
+_sessions: Dict[str, dict] = _load_sessions_from_disk()
 _team_states: Dict[str, dict] = {}
 _global_match_counter: Dict[str, int] = {}
 _global_match_lock = asyncio.Lock()
@@ -519,9 +544,25 @@ def _make_session_token() -> str:
 
 def _current_user(request):
     token = request.cookies.get("session")
-    if not token or token not in _sessions:
+    if not token:
         return None
-    return _sessions[token]
+    session = _sessions.get(token)
+    if not session:
+        return None
+    if float(session.get("expires_at", 0) or 0) <= time.time():
+        _sessions.pop(token, None)
+        _save_sessions_to_disk()
+        return None
+    username = str(session.get("username") or "")
+    if username != "__admin__":
+        user = load_users().get(username)
+        if not user:
+            _sessions.pop(token, None)
+            _save_sessions_to_disk()
+            return None
+        # Always use the current database role, not a stale session role.
+        session["is_admin"] = bool(user.get("is_admin", False))
+    return session
 
 
 # ==================== TEAMS STORAGE ====================
@@ -2694,7 +2735,7 @@ async def api_register(request):
     users[u] = {
         "password": _hash_password(p),
         "is_admin": False,
-        "credits": 20,
+        "credits": 0,
         "guilds": [],
         "created": time.time(),
     }
@@ -2711,9 +2752,10 @@ async def api_login(request):
     if not user_rec or user_rec.get("password") != _hash_password(p):
         return aiohttp.web.json_response({"ok": False, "error": "Invalid credentials"})
     tok = _make_session_token()
-    _sessions[tok] = {"username": u, "is_admin": user_rec.get("is_admin", False)}
+    _sessions[tok] = {"username": u, "is_admin": user_rec.get("is_admin", False), "created": time.time(), "expires_at": time.time() + SESSION_TTL}
+    _save_sessions_to_disk()
     resp = aiohttp.web.json_response({"ok": True, "is_admin": user_rec.get("is_admin", False)})
-    resp.set_cookie("session", tok, max_age=86400 * 7, httponly=True)
+    resp.set_cookie("session", tok, max_age=SESSION_TTL, httponly=True, samesite="Lax", path="/")
     return resp
 
 
@@ -2721,8 +2763,9 @@ async def api_logout(request):
     tok = request.cookies.get("session")
     if tok and tok in _sessions:
         del _sessions[tok]
+        _save_sessions_to_disk()
     resp = aiohttp.web.json_response({"ok": True})
-    resp.del_cookie("session")
+    resp.del_cookie("session", path="/")
     return resp
 
 
@@ -3531,9 +3574,10 @@ async def api_admin_login(request):
         if str(body.get("password", "")) != ADMIN_PASSWORD:
             return aiohttp.web.json_response({"ok": False, "error": "Incorrect admin password"})
         token = _make_session_token()
-        _sessions[token] = {"username": "__admin__", "is_admin": True, "created": time.time()}
+        _sessions[token] = {"username": "__admin__", "is_admin": True, "created": time.time(), "expires_at": time.time() + 86400}
+        _save_sessions_to_disk()
         resp = aiohttp.web.json_response({"ok": True})
-        resp.set_cookie("session", token, max_age=86400, httponly=True, samesite="Lax")
+        resp.set_cookie("session", token, max_age=86400, httponly=True, samesite="Lax", path="/")
         return resp
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})

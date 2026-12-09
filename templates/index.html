@@ -265,7 +265,125 @@ a:hover{color:#555!important;text-decoration:underline}
  .card,.panel,.section-card{border-radius:14px!important}
 }
 
-<style>.wrap{max-width:1380px!important}.panel{padding:18px!important}.grid{gap:16px!important}.logo{border-radius:12px!important}</style></head>
+<style>.wrap{max-width:1380px!important}.panel{padding:18px!important}.grid{gap:16px!important}.logo{border-radius:12px!important}</style><style>
+
+/* ===== GMC GLORY BD — BLUE / BLACK / WHITE HIGH-CONTRAST UI ===== */
+:root{
+ --bg:#07111f!important;--card:#ffffff!important;--panel:#ffffff!important;
+ --line:#dbe4f0!important;--line2:#c8d5e6!important;
+ --text:#101827!important;--dim:#46556b!important;--muted:#64748b!important;
+ --gold:#1769e0!important;--gold2:#0b4fb3!important;
+ --green:#087f72!important;--green2:#06665c!important;
+ --red:#c92c4b!important;--violet:#1769e0!important;--pink:#315f9e!important;
+ --cyan:#1677c8!important;--amber:#9a5b00!important;
+ --gmc-blue:#1769e0;--gmc-ink:#07111f;--gmc-white:#fff;
+ --gmc-shadow:0 12px 32px rgba(5,24,52,.10);
+}
+html,body{color:#101827!important}
+body{
+ background:
+  radial-gradient(ellipse at 5% 0%,rgba(23,105,224,.22),transparent 36%),
+  radial-gradient(ellipse at 95% 100%,rgba(15,65,130,.17),transparent 34%),
+  linear-gradient(145deg,#07111f 0%,#0b1b31 55%,#07111f 100%)!important;
+ background-attachment:fixed!important;
+}
+.card,.panel,.box,.stat,.stat-box,.stat-card,.section-card,.login-card,.dialog,.modal,.tile,
+.gc-kpi-cell,.dtl-kpi,.gcc-kpi,.guild-analytics,.account-list,.logs,.content{
+ background:#fff!important;color:#101827!important;
+ border:1px solid #dbe4f0!important;border-radius:17px!important;
+ box-shadow:var(--gmc-shadow)!important;
+}
+.card:hover,.panel:hover,.stat-box:hover{
+ border-color:#9bbdec!important;box-shadow:0 17px 40px rgba(5,24,52,.15)!important;
+}
+h1,h2,h3,h4,h5,h6,.card-title,.brand-name,.tb-brand,.lg-title,
+.brand h1,.brand-row,.value,.v,.k,.lbl,.label,strong,b,th{
+ color:#101827!important;
+}
+p,span,small,label,li,.hint,.dim,.muted,.foot,.tx-time,.lg-sub,
+.description,.subtext,.meta,.secondary-text{
+ text-shadow:none!important;
+}
+p,.hint,.dim,.muted,.foot,.tx-time,.lg-sub,.description,.subtext,.meta,.secondary-text{
+ color:#46556b!important;
+}
+input,select,textarea,.search{
+ background:#fff!important;color:#101827!important;
+ border:1px solid #bdcce0!important;border-radius:10px!important;
+}
+input::placeholder,textarea::placeholder{color:#64748b!important;opacity:1!important}
+input:focus,select:focus,textarea:focus,.search:focus{
+ outline:none!important;border-color:#1769e0!important;
+ box-shadow:0 0 0 3px rgba(23,105,224,.16)!important;
+}
+button,.btn,.btn-gold,.btn-violet,.primary,.launch-btn,.lg-btn,.adm-chip-btn,
+.nav-btn,.tab,.ftab{
+ cursor:pointer!important;font-weight:700!important;
+ transition:background .18s ease,color .18s ease,border-color .18s ease,
+ box-shadow .18s ease,transform .18s ease!important;
+}
+button,.btn,.btn-gold,.btn-violet,.primary,.launch-btn,.lg-btn{
+ background:#1769e0!important;color:#fff!important;
+ border:1px solid #1769e0!important;border-radius:10px!important;
+ box-shadow:0 5px 14px rgba(23,105,224,.22)!important;
+}
+button *, .btn *, .btn-gold *, .btn-violet *, .primary *, .launch-btn *, .lg-btn *{
+ color:inherit!important;fill:currentColor!important;
+}
+button:hover,.btn:hover,.btn-gold:hover,.btn-violet:hover,.primary:hover,
+.launch-btn:hover,.lg-btn:hover{
+ background:#fff!important;color:#0b4fb3!important;
+ border:1px solid #1769e0!important;transform:translateY(-2px)!important;
+ box-shadow:0 9px 22px rgba(23,105,224,.25)!important;filter:none!important;
+}
+button:hover *, .btn:hover *, .btn-gold:hover *, .btn-violet:hover *,
+.primary:hover *, .launch-btn:hover *, .lg-btn:hover{
+ color:inherit!important;fill:currentColor!important;
+}
+button:focus-visible,.btn:focus-visible,a:focus-visible{
+ outline:3px solid #63a2ff!important;outline-offset:3px!important;
+}
+button:active,.btn:active{transform:translateY(0)!important}
+.btn.danger,.adm-chip-btn.danger{background:#b42342!important;color:#fff!important;border-color:#b42342!important}
+.btn.danger:hover,.adm-chip-btn.danger:hover{background:#fff!important;color:#b42342!important}
+.adm-chip-btn,.nav-btn,.ftab,.tab{
+ background:#edf4ff!important;color:#12345d!important;
+ border:1px solid #cbdcf2!important;border-radius:9px!important;
+}
+.adm-chip-btn:hover,.nav-btn:hover,.ftab:hover,.tab:hover{
+ background:#1769e0!important;color:#fff!important;border-color:#1769e0!important;
+}
+.adm-chip-btn.active,.nav-btn.active,.tab.active,.ftab.active{
+ background:#0b1b31!important;color:#fff!important;border-color:#0b1b31!important;
+}
+.logo,.logo-box,.tb-logo,.lg-ic,.card-ic,.lm-st-ic{
+ background:linear-gradient(135deg,#1769e0,#0b3f8f)!important;
+ color:#fff!important;border:1px solid #1769e0!important;
+ box-shadow:0 6px 18px rgba(23,105,224,.25)!important;
+}
+.live-pill,.gc-running,.sq-chip,.msg,.badge,.chip{
+ background:#eaf3ff!important;color:#104c9e!important;border:1px solid #c8dcf7!important;
+}
+.topbar{background:rgba(255,255,255,.96)!important;border-bottom:1px solid #dbe4f0!important;backdrop-filter:blur(16px)!important}
+.tb-brand span,.brand h1 span{color:#1769e0!important}
+.overlay{background:rgba(3,13,28,.60)!important;backdrop-filter:blur(8px)}
+.dialog{background:#fff!important}
+table{color:#101827!important}
+th{background:#edf4ff!important;color:#102d52!important}
+td{border-color:#e3eaf3!important}
+hr,.divider{border-color:#dbe4f0!important}
+a{color:#1259bb!important;text-decoration-color:#83aee9}
+a:hover{color:#073b82!important;text-decoration:underline}
+::selection{background:#1769e0;color:#fff}
+:disabled,button:disabled{opacity:.58!important;cursor:not-allowed!important}
+@media(max-width:700px){
+ .wrap,.shell{padding-left:12px!important;padding-right:12px!important}
+ .card,.panel,.section-card{border-radius:14px!important}
+}
+
+.wrap{max-width:1380px!important}.panel{padding:18px!important}.grid{gap:16px!important}.top{border-color:rgba(255,255,255,.18)!important}.brand h1,.brand-row{color:#fff!important}.panel-head{border-color:#e5edf7!important}
+</style>
+</head>
 <body>
 <div class="wrap">
   <header class="top">
